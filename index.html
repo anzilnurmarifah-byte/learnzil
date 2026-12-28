@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LearnZil</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnZil - Login/Daftar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 :root{--bg:#EEF4FF;--card:#fff;--text:#1E293B;--blue:#1A56DB;--orange:#F59E0B;--gray:#64748B}
@@ -22,8 +22,8 @@ input:focus{border-color:var(--blue)}
 .link-text{text-align:center;font-size:13px;margin:12px 0 0;color:var(--gray)}
 .link-blue{color:var(--blue);font-weight:700;cursor:pointer;background:none;border:none;font-size:13px}
 .label{font-size:13px;font-weight:600;margin:6px 0 8px}
-.pilihan-grup{display:flex;gap:8px;margin-bottom:12px}
-.pilihan-grup button{flex:1;padding:10px;border:none;border-radius:20px;background:#E2E8F0;color:var(--text);font-weight:600;cursor:pointer}
+.pilihan-grup{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pilihan-grup button{flex:1 1 28%;padding:10px;border:none;border-radius:20px;background:#E2E8F0;color:var(--text);font-weight:600;cursor:pointer}
 .pilihan-grup button.active{background:var(--blue);color:#fff}
 .footer{text-align:center;font-size:11px;color:var(--gray);margin-top:20px}
 .pass-wrap{position:relative}
@@ -66,11 +66,7 @@ input:focus{border-color:var(--blue)}
       <button type="button" data-jenjang="SMA" class="active">SMA</button>
     </div>
     <p class="label">Pilih Kelas Kamu</p>
-    <div class="pilihan-grup" id="daftarKelas">
-      <button type="button" data-kelas="10" class="active">Kelas 10</button>
-      <button type="button" data-kelas="11">Kelas 11</button>
-      <button type="button" data-kelas="12">Kelas 12</button>
-    </div>
+    <div class="pilihan-grup" id="daftarKelas"></div>
     <button type="button" class="btn" id="tombolDaftar">Daftar</button>
     <p class="link-text">Sudah punya akun? <button type="button" class="link-blue" id="linkKeLoginDariDaftar">Masuk</button></p>
   </div>
@@ -106,7 +102,36 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+let jenjangPilihan = "SMA";
 let kelasPilihan = "10";
+
+const daftarKelasPerJenjang = {
+  SD: ["1", "2", "3", "4", "5", "6"],
+  SMP: ["7", "8", "9"],
+  SMA: ["10", "11", "12"]
+};
+
+function buatTombolKelas(jenjang) {
+  const wadah = document.getElementById("daftarKelas");
+  wadah.innerHTML = "";
+  daftarKelasPerJenjang[jenjang].forEach(function(kelas, i) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Kelas " + kelas;
+    btn.setAttribute("data-kelas", kelas);
+    if (i === 0) {
+      btn.classList.add("active");
+      kelasPilihan = kelas;
+    }
+    btn.addEventListener("click", function() {
+      kelasPilihan = btn.getAttribute("data-kelas");
+      wadah.querySelectorAll("button").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+    });
+    wadah.appendChild(btn);
+  });
+}
+buatTombolKelas(jenjangPilihan);
 
 onAuthStateChanged(auth, function(user) {
   if (user) window.location.href = "beranda.html";
@@ -142,20 +167,10 @@ document.getElementById("linkKeLoginDariLupa").addEventListener("click", functio
 
 document.querySelectorAll("#daftarJenjang button").forEach(function(btn) {
   btn.addEventListener("click", function() {
-    if (btn.getAttribute("data-jenjang") !== "SMA") {
-      alert("Jenjang " + btn.getAttribute("data-jenjang") + " segera hadir ya! Untuk sekarang LearnZil baru bisa untuk SMA dulu.");
-      return;
-    }
+    jenjangPilihan = btn.getAttribute("data-jenjang");
     document.querySelectorAll("#daftarJenjang button").forEach(function(b) { b.classList.remove("active"); });
     btn.classList.add("active");
-  });
-});
-
-document.querySelectorAll("#daftarKelas button").forEach(function(btn) {
-  btn.addEventListener("click", function() {
-    kelasPilihan = btn.getAttribute("data-kelas");
-    document.querySelectorAll("#daftarKelas button").forEach(function(b) { b.classList.remove("active"); });
-    btn.classList.add("active");
+    buatTombolKelas(jenjangPilihan);
   });
 });
 
@@ -168,7 +183,7 @@ document.getElementById("tombolDaftar").addEventListener("click", async function
     const hasil = await createUserWithEmailAndPassword(auth, email, pass);
     await updateProfile(hasil.user, { displayName: nama });
     localStorage.setItem("namaUser", JSON.stringify(nama));
-    localStorage.setItem("jenjangUser", JSON.stringify("SMA"));
+    localStorage.setItem("jenjangUser", JSON.stringify(jenjangPilihan));
     localStorage.setItem("kelasUser", JSON.stringify(kelasPilihan));
     window.location.href = "beranda.html";
   } catch (e) { alert(e.message); }

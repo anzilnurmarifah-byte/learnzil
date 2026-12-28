@@ -108,10 +108,11 @@ body{background:var(--bg);color:var(--text);max-width:480px;margin:auto;padding:
   <b class="judul"><svg viewBox="0 0 24 24" fill="#EF4444"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>Streak Minggu Ini</b>
   <div id="streakMinggu" style="display:flex;gap:6px;margin-top:16px"></div>
 </div>
+  <p style="text-align:center;font-size:11px;color:var(--gray);margin-top:20px">&copy; 2026 Anzil Nur Ma'rifah</p>
 
 <nav class="nav">
   <a href="beranda.html" class="active"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Beranda <span class="dot"></span></a>
-  <a href="materi.html" id="navMateri"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Materi <span class="dot"></span></a>
+  <a href="materi.html" id="navMateri"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h3v18H4z"/><path d="M9 3h3v18H9z"/><path d="m14.6 4.2 2.9-.7 3.9 17-2.9.7z"/></svg>Perpustakaan <span class="dot"></span></a>
   <a href="peringkat.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 5h1"/><path d="M17 6h3a2 2 0 0 1-2 5h-1"/></svg>Peringkat <span class="dot"></span></a>
   <a href="pengaturan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan <span class="dot"></span></a>
 </nav>
@@ -207,6 +208,21 @@ function ambil(key, awal) {
     return nilai === null || nilai === undefined ? awal : nilai;
   } catch (e) { return awal; }
 }
+
+function kunciMinggu() {
+  const d = new Date();
+  const hari = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - hari);
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function cekResetMingguan() {
+  if (ambil("mingguXP", "") !== kunciMinggu()) {
+    localStorage.setItem("xpMingguan", JSON.stringify(0));
+    localStorage.setItem("mingguXP", JSON.stringify(kunciMinggu()));
+  }
+}
+cekResetMingguan();
+
 function simpan(key, nilai) { localStorage.setItem(key, JSON.stringify(nilai)); }
 function hariIni() { return new Date().toDateString(); }
 

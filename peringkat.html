@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnZil - Peringkat</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{--bg:#EEF4FF;--card:#fff;--text:#1E293B;--blue:#1A56DB;--orange:#F59E0B;--green:#22C55E;--gray:#64748B}
+body{background:var(--bg);color:var(--text);max-width:480px;margin:auto;padding:16px;padding-bottom:90px}
+.hidden{display:none!important}
+.card{background:var(--card);border-radius:24px;padding:20px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.logo-peringkat{color:var(--blue);font-size:30px;font-weight:700}
+.logo-peringkat span{color:var(--orange)}
+.sub{font-size:13px;color:var(--gray);margin-top:4px}
+.tab{display:flex;gap:8px;margin:14px 0}
+.tab button{flex:1;padding:10px;border:none;border-radius:20px;background:#E2E8F0;color:var(--text);font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif}
+.tab button.active{background:var(--blue);color:#fff}
+.baris{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F1F5F9}
+.baris:last-child{border-bottom:none;padding-bottom:0}
+.baris.kamu{background:#EAF1FF;border-radius:16px;padding:14px;margin:0 -8px}
+.pemisah{text-align:center;color:var(--gray);letter-spacing:4px;padding:8px 0 2px;font-size:14px}
+.nomor{width:36px;text-align:center;font-weight:700;font-size:16px;flex-shrink:0}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.nama{font-size:15px;font-weight:600}
+.kecil{font-size:12px;color:var(--gray)}
+.xp{margin-left:auto;font-weight:700;color:var(--orange);white-space:nowrap}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #E2E8F0}
+.nav a{text-align:center;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gray);text-decoration:none}
+.nav a.active{color:var(--blue);font-weight:700}
+.nav a .dot{width:5px;height:5px;background:var(--blue);border-radius:50%;display:none}
+.nav a.active .dot{display:block}
+.icon{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<div class="logo-peringkat">Pering<span>kat</span></div>
+<p class="sub">Siapa paling rajin belajar minggu ini?</p>
+
+<div class="tab">
+  <button type="button" id="tabMingguan" class="active">Mingguan</button>
+  <button type="button" id="tabTotal">Total</button>
+</div>
+
+<div class="card">
+  <p class="sub" id="statusPeringkat">Memuat peringkat...</p>
+  <div id="daftarPeringkat"></div>
+</div>
+
+<p style="text-align:center;font-size:11px;color:var(--gray);margin-top:20px">© 2026 Anzil Nur Ma'rifah</p>
+
+<nav class="nav">
+  <a href="beranda.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Beranda <span class="dot"></span></a>
+  <a href="materi.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>PerpusZil <span class="dot"></span></a>
+  <a href="peringkat.html" class="active"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 5h1"/><path d="M17 6h3a2 2 0 0 1-2 5h-1"/></svg>Peringkat <span class="dot"></span></a>
+  <a href="pengaturan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Pengaturan <span class="dot"></span></a>
+</nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, query, orderBy, limit, where, getDocs, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB_q4cS-wphCd1A0sisvaSgnMSWkQvgUe8",
+  authDomain: "learnzil.firebaseapp.com",
+  projectId: "learnzil",
+  storageBucket: "learnzil.firebasestorage.app",
+  messagingSenderId: "650928480896",
+  appId: "1:650928480896:web:4d38a40a89ca8d71a33c65",
+  measurementId: "G-RGPYT4MLJS"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+function ambil(key, awal) {
+  try {
+    const nilai = JSON.parse(localStorage.getItem(key));
+    return nilai === null || nilai === undefined ? awal : nilai;
+  } catch (e) { return awal; }
+}
+
+function kunciMinggu() {
+  const d = new Date();
+  const hari = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - hari);
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+function cekResetMingguan() {
+  if (ambil("mingguXP", "") !== kunciMinggu()) {
+    localStorage.setItem("xpMingguan", JSON.stringify(0));
+    localStorage.setItem("mingguXP", JSON.stringify(kunciMinggu()));
+  }
+}
+cekResetMingguan();
+
+let mode = "xpMingguan";
+let uidSaya = null;
+let dataSaya = null;
+let cache = {}; // biar pindah tab bolak-balik nggak nambah reads
+
+const warnaMedali = ["#F59E0B", "#94A3B8", "#B45309"];
+function medaliSvg(i) {
+  return '<svg width="28" height="28" viewBox="0 0 24 24">' +
+    '<path d="M8 2l2.5 6h3L16 2" fill="none" stroke="' + warnaMedali[i] + '" stroke-width="2"/>' +
+    '<circle cx="12" cy="15" r="6" fill="' + warnaMedali[i] + '"/>' +
+    '<text x="12" y="18.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">' + (i + 1) + '</text>' +
+    '</svg>';
+}
+
+function buatBaris(user, nomor) {
+  const nama = user.nama || "Teman";
+  const baris = document.createElement("div");
+  baris.className = "baris" + (user.uid === uidSaya ? " kamu" : "");
+  baris.innerHTML =
+    '<div class="nomor">' + (nomor <= 3 ? medaliSvg(nomor - 1) : nomor) + '</div>' +
+    '<div class="avatar">' + nama.charAt(0).toUpperCase() + '</div>' +
+    '<div><div class="nama">' + nama + (user.uid === uidSaya ? " (Kamu)" : "") + '</div>' +
+    '<div class="kecil">' + (user.jenjang || "-") + ' • Kelas ' + (user.kelas || "-") + '</div></div>' +
+    '<div class="xp">' + (user[mode] || 0) + ' XP</div>';
+  return baris;
+}
+
+function renderPeringkat(hasil) {
+  const wadah = document.getElementById("daftarPeringkat");
+  const status = document.getElementById("statusPeringkat");
+  wadah.innerHTML = "";
+
+  if (!hasil.top10.length) {
+    status.textContent = "Belum ada data peringkat.";
+    status.classList.remove("hidden");
+    return;
+  }
+  status.classList.add("hidden");
+
+  hasil.top10.forEach(function(user, i) {
+    wadah.appendChild(buatBaris(user, i + 1));
+  });
+
+  // Kalau kamu nggak masuk Top 10, tampilkan posisimu di bawah
+  const sayaDiTop10 = hasil.top10.some(function(u) { return u.uid === uidSaya; });
+  if (!sayaDiTop10 && dataSaya) {
+    const pemisah = document.createElement("div");
+    pemisah.className = "pemisah";
+    pemisah.textContent = "•••";
+    wadah.appendChild(pemisah);
+    wadah.appendChild(buatBaris(dataSaya, hasil.posisiSaya));
+  }
+}
+
+async function muatPeringkat() {
+  if (cache[mode]) { renderPeringkat(cache[mode]); return; }
+
+  const status = document.getElementById("statusPeringkat");
+  status.textContent = "Memuat peringkat...";
+  status.classList.remove("hidden");
+
+  // Ambil Top 10 saja, bukan semua user. Ini yang bikin reads hemat.
+  const qTop = query(collection(db, "users"), orderBy(mode, "desc"), limit(10));
+  const snap = await getDocs(qTop);
+  const top10 = snap.docs.map(function(d) { return { uid: d.id, ...d.data() }; });
+
+  // Hitung posisimu: berapa orang yang XP-nya di atas kamu, lalu +1
+  const xpSaya = dataSaya[mode] || 0;
+  const qDiAtas = query(collection(db, "users"), where(mode, ">", xpSaya));
+  const hitung = await getCountFromServer(qDiAtas);
+  const posisiSaya = hitung.data().count + 1;
+
+  cache[mode] = { top10: top10, posisiSaya: posisiSaya };
+  renderPeringkat(cache[mode]);
+}
+
+document.getElementById("tabMingguan").addEventListener("click", function() {
+  mode = "xpMingguan";
+  this.classList.add("active");
+  document.getElementById("tabTotal").classList.remove("active");
+  muatPeringkat();
+});
+document.getElementById("tabTotal").addEventListener("click", function() {
+  mode = "xpTotal";
+  this.classList.add("active");
+  document.getElementById("tabMingguan").classList.remove("active");
+  muatPeringkat();
+});
+
+onAuthStateChanged(auth, async function(user) {
+  if (!user) {
+    window.location.href = "index.html";
+    return;
+  }
+  uidSaya = user.uid;
+  dataSaya = {
+    uid: user.uid,
+    nama: ambil("namaUser", user.displayName || "Teman"),
+    jenjang: ambil("jenjangUser", "SMA"),
+    kelas: ambil("kelasUser", "10"),
+    xpTotal: ambil("xpTotal", 0),
+    xpMingguan: ambil("xpMingguan", 0)
+  };
+  try {
+    await setDoc(doc(db, "users", user.uid), {
+      nama: dataSaya.nama,
+      jenjang: dataSaya.jenjang,
+      kelas: dataSaya.kelas,
+      xpTotal: dataSaya.xpTotal,
+      xpMingguan: dataSaya.xpMingguan
+    }, { merge: true });
+
+    await muatPeringkat();
+  } catch (e) {
+    console.log("Gagal ambil peringkat:", e);
+    document.getElementById("statusPeringkat").textContent = "Gagal memuat peringkat. Cek koneksi atau aturan Firestore ya.";
+  }
+});
+</script>
+</body>
+</html>
